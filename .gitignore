@@ -47,3 +47,4 @@ Thumbs.db
 *.patch
 
 .firebase/
+firebase-debug.log
