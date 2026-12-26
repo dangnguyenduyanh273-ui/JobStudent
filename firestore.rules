@@ -185,6 +185,14 @@ service cloud.firestore {
       }
     }
 
+    // Cài đặt chung (theme): ai cũng đọc được, chỉ admin được đổi.
+    match /settings/site {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource.data.keys().hasOnly(['theme'])
+        && request.resource.data.theme is string;
+    }
+
     match /admins/{uid} {
       allow get: if isOwner(uid);
     }
