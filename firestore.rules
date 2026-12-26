@@ -206,7 +206,9 @@ service cloud.firestore {
         && request.resource.data.companyName == me().company.companyName
         && request.resource.data.taxCode == me().taxCode;
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'image']);
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'image', 'rejectReason', 'attachment', 'attachmentName'])
+        && (request.resource.data.status != 'rejected'
+          || request.resource.data.get('rejectReason', '').size() > 0);
     }
   }
 }

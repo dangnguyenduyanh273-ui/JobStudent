@@ -38,6 +38,12 @@ import { VerificationService } from './verification.service';
           } @else {
             @if (request()?.status === 'rejected') {
               <p class="app-status-banner app-status-banner--danger">{{ 'requestRejected' | translate }}</p>
+              @if (request()?.rejectReason) {
+                <p>{{ 'rejectReason' | translate }}: {{ request()?.rejectReason }}</p>
+              }
+              @if (request()?.attachment) {
+                <p><a [href]="request()?.attachment" [download]="request()?.attachmentName">📎 {{ request()?.attachmentName }}</a></p>
+              }
             }
             <p class="section-help">{{ 'businessHelp' | translate }}</p>
             <div class="verify-form">

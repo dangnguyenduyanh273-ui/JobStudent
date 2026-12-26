@@ -17,6 +17,7 @@ Mẫu copy-paste:
 ## [Unreleased]
 
 ### Added
+- Duyệt hồ sơ: cảnh báo trùng mã số thuế; từ chối phải nhập lý do, có thể đính kèm tệp — @datkocao
 - Admin chọn theme chung (Mặc định / Noel) cho mọi người dùng — @datkocao
 - Mô tả tính năng mới (#PR) — @tenthanhvien
 ```

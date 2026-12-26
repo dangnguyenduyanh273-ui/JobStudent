@@ -104,6 +104,14 @@ export class VerificationService {
     return snapshot.docs.map((item) => ({ ...item.data(), uid: item.id }) as VerificationRequest);
   }
 
+  /** Tên các công ty khác (đang chờ hoặc đã duyệt) dùng cùng mã số thuế. */
+  async duplicates(request: VerificationRequest): Promise<string[]> {
+    const snapshot = await getDocs(query(collection(this.firestore, 'verificationRequests'), where('taxCode', '==', request.taxCode)));
+    return snapshot.docs
+      .filter((item) => item.id !== request.uid && item.data()['status'] !== 'rejected')
+      .map((item) => item.data()['companyName'] as string);
+  }
+
   /** null: không tra được (sai mã, hết lượt hoặc Worker lỗi). */
   async lookupTax(taxCode: string): Promise<{ name: string; address: string; status: string } | null> {
     try {
@@ -119,11 +127,15 @@ export class VerificationService {
   }
 
   /** Duyệt hoặc từ chối; ảnh giấy tờ được xóa ngay sau đó. */
-  decide(request: VerificationRequest, approve: boolean): Promise<boolean> {
+  decide(
+    request: VerificationRequest,
+    approve: boolean,
+    rejection: { rejectReason?: string; attachment?: string; attachmentName?: string } = {},
+  ): Promise<boolean> {
     return this.run(async () => {
       const batch = writeBatch(this.firestore);
       batch.update(doc(this.firestore, 'verificationRequests', request.uid), {
-        status: approve ? 'approved' : 'rejected', image: '',
+        status: approve ? 'approved' : 'rejected', image: '', ...rejection,
       });
       if (approve) {
         batch.update(doc(this.firestore, 'users', request.uid), { verified: true });

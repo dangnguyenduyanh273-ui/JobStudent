@@ -13,4 +13,7 @@ export interface VerificationRequest {
   taxCode: string;
   image: string;
   status: 'pending' | 'approved' | 'rejected';
+  rejectReason?: string;
+  attachment?: string;
+  attachmentName?: string;
 }
