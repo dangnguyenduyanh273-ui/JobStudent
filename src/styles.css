@@ -253,6 +253,15 @@ html.theme-animating .auth-card {
   }
 }
 
+/* Trang trí Noel chỉ hiện khi admin chọn theme Noel */
+html:not([data-event='noel']) :is(app-festive-snow, app-festive-lights, .noel-art, .auth-noel-art, .noel-flake-mark) {
+  display: none !important;
+}
+html:not([data-event='noel']) {
+  --app-noel-gold: var(--ion-color-primary);
+  --app-noel-cranberry: var(--ion-color-primary);
+}
+
 @keyframes appSnowFall {
   0% {
     transform: translate3d(0, -8vh, 0) rotate(0deg);

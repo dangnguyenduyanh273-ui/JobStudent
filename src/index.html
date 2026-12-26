@@ -18,6 +18,9 @@
     <script>
       // Đặt chế độ sáng/tối trước khi Angular chạy để trang không bị nháy.
       (function () {
+        try {
+          document.documentElement.dataset.event = localStorage.getItem('siteTheme') || 'default';
+        } catch (e) {}
         var saved = null;
         try {
           saved = localStorage.getItem('theme');

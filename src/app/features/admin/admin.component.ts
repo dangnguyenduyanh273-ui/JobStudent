@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
-import { IonButton } from '@ionic/angular';
+import { IonButton, IonSelect, IonSelectOption } from '@ionic/angular';
 import { TranslatePipe } from '@ngx-translate/core';
+import { SITE_THEMES, SiteTheme, SiteThemeService } from '../../core/theme/site-theme.service';
 import { environment } from '../../../environments/environment';
 import { VerificationRequest } from '../../models/verification.model';
 import { ToastService } from '../../shared/toast/toast.service';
@@ -8,9 +9,25 @@ import { VerificationService } from '../verification/verification.service';
 
 @Component({
   selector: 'app-admin',
-  imports: [TranslatePipe, IonButton],
+  imports: [TranslatePipe, IonButton, IonSelect, IonSelectOption],
   template: `
     <h1>{{ 'adminTitle' | translate }}</h1>
+    <section class="app-card site-theme">
+      <h2>{{ 'siteTheme' | translate }}</h2>
+      <p>{{ 'siteThemeHint' | translate }}</p>
+      <ion-select
+        interface="popover"
+        fill="outline"
+        [attr.aria-label]="'siteTheme' | translate"
+        [value]="siteTheme.theme()"
+        [disabled]="savingTheme()"
+        (ionChange)="chooseTheme($event.detail.value)"
+      >
+        @for (name of themes; track name) {
+          <ion-select-option [value]="name">{{ 'siteTheme_' + name | translate }}</ion-select-option>
+        }
+      </ion-select>
+    </section>
     <div class="admin-list">
       @for (item of items(); track item.uid) {
         <article class="app-card req-card">
@@ -54,6 +71,13 @@ import { VerificationService } from '../verification/verification.service';
     </div>
   `,
   styles: `
+    .site-theme {
+      max-width: 820px;
+      margin-bottom: 16px;
+    }
+    .site-theme ion-select {
+      max-width: 280px;
+    }
     .admin-list {
       display: flex;
       flex-direction: column;
@@ -124,6 +148,23 @@ import { VerificationService } from '../verification/verification.service';
   `,
 })
 export class Admin {
+  protected readonly siteTheme = inject(SiteThemeService);
+  private readonly themeToast = inject(ToastService);
+  protected readonly themes = SITE_THEMES;
+  protected readonly savingTheme = signal(false);
+
+  protected async chooseTheme(theme: SiteTheme): Promise<void> {
+    if (theme === this.siteTheme.theme()) return;
+    this.savingTheme.set(true);
+    try {
+      await this.siteTheme.save(theme);
+    } catch {
+      this.themeToast.error('siteThemeError');
+    } finally {
+      this.savingTheme.set(false);
+    }
+  }
+
   private readonly service = inject(VerificationService);
   private readonly toast = inject(ToastService);
   protected readonly items = signal<VerificationRequest[]>([]);

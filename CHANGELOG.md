@@ -17,6 +17,7 @@ Mẫu copy-paste:
 ## [Unreleased]
 
 ### Added
+- Admin chọn theme chung (Mặc định / Noel) cho mọi người dùng — @datkocao
 - Mô tả tính năng mới (#PR) — @tenthanhvien
 ```
 
