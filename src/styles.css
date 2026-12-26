@@ -8,115 +8,157 @@
 @import '@ionic/angular/css/display.css';
 @import '@ionic/angular/css/palettes/dark.class.css';
 
-/* Hệ thống thiết kế JobStudent (đồng bộ Figma: JobStudent — UI Design) */
+/* Hệ thống thiết kế JobStudent v2 — Pine Teal × Electric Indigo × Sunset Coral */
 :root {
   --ion-font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
     sans-serif;
 
-  /* Thương hiệu */
-  --ion-color-primary: #0f6b5c;
-  --ion-color-primary-rgb: 15, 107, 92;
+  /* Thương hiệu & điểm nhấn năng động */
+  --ion-color-primary: #0d6e6e;
+  --ion-color-primary-rgb: 13, 110, 110;
   --ion-color-primary-contrast: #ffffff;
   --ion-color-primary-contrast-rgb: 255, 255, 255;
-  --ion-color-primary-shade: #0d5e51;
-  --ion-color-primary-tint: #287a6b;
+  --ion-color-primary-shade: #095454;
+  --ion-color-primary-tint: #258787;
 
-  --app-primary-50: #e8f3f1;
-  --app-primary-100: #d0e7e3;
+  --app-primary-50: #e6f5f3;
+  --app-primary-100: #c8eae5;
+  --app-indigo: #4f46e5;
+  --app-indigo-rgb: 79, 70, 229;
+  --app-indigo-bg: #eef2ff;
+  --app-coral: #ff6b4a;
+  --app-coral-bg: #fff1ed;
+  --app-amber: #f5a524;
+  --app-amber-bg: #fff7e6;
   --app-accent-gold: #ffd166;
+  --app-noel-gold: #f6c453;
+  --app-noel-cranberry: #d9485f;
+  --app-noel-pine: #0b5d4e;
 
-  /* Trung tính */
-  --ion-background-color: #f6f7f5;
-  --ion-background-color-rgb: 246, 247, 245;
-  --ion-toolbar-background: #ffffff;
+  /* Aurora Noel gradient — thông Đà Lạt, vàng champagne & cranberry ấm */
+  --app-aurora-base: linear-gradient(128deg, #083d39 0%, #0d5e58 46%, #2b2454 100%);
+  --app-aurora-orb-1: rgba(56, 217, 192, 0.34);
+  --app-aurora-orb-2: rgba(246, 196, 83, 0.3);
+  --app-aurora-orb-3: rgba(217, 72, 95, 0.34);
+
+  /* Trung tính sạch, hiện đại */
+  --ion-background-color: #f4f6f9;
+  --ion-background-color-rgb: 244, 246, 249;
+  --ion-toolbar-background: rgba(255, 255, 255, 0.82);
   --ion-card-background: #ffffff;
-  --ion-text-color: #1c2421;
-  --ion-text-color-rgb: 28, 36, 33;
+  --ion-text-color: #0f172a;
+  --ion-text-color-rgb: 15, 23, 42;
 
   --app-surface: #ffffff;
-  --app-surface-muted: #eef0ed;
-  --app-line: #e1e5e1;
-  --app-line-strong: #cfd5cf;
-  --app-text-secondary: #37423e;
-  --app-text-muted: #5c6863;
+  --app-surface-translucent: rgba(255, 255, 255, 0.78);
+  --app-surface-muted: #edf1f5;
+  --app-line: #e2e8f0;
+  --app-line-strong: #cbd5e1;
+  --app-text-secondary: #334155;
+  --app-text-muted: #64748b;
 
   /* Ngữ nghĩa */
-  --app-success: #15803d;
-  --app-success-bg: #dcfce7;
-  --app-success-border: rgba(21, 128, 61, 0.22);
+  --app-success: #0d8a55;
+  --app-success-bg: #e6f7ef;
+  --app-success-border: rgba(13, 138, 85, 0.24);
   --app-warning: #b45309;
-  --app-warning-bg: #fef3c7;
-  --app-warning-border: rgba(180, 83, 9, 0.22);
+  --app-warning-bg: #fff5e0;
+  --app-warning-border: rgba(180, 83, 9, 0.24);
   --app-danger: #dc2626;
-  --app-danger-bg: #fee2e2;
-  --app-danger-border: rgba(220, 38, 38, 0.22);
-  --app-info: #0b4fb3;
-  --app-info-bg: #e0edff;
-  --app-info-border: rgba(11, 79, 179, 0.22);
-  --app-cv-side: #e7e2dd;
-  --app-cv-accent: #5b5048;
+  --app-danger-bg: #feecec;
+  --app-danger-border: rgba(220, 38, 38, 0.24);
+  --app-info: #2563eb;
+  --app-info-bg: #eaf1ff;
+  --app-info-border: rgba(37, 99, 235, 0.24);
+  --app-cv-side: #ece9e4;
+  --app-cv-accent: #0d6e6e;
 
   /* Bo góc, bóng đổ & chuyển động */
-  --app-radius-sm: 6px;
-  --app-radius: 10px;
-  --app-radius-lg: 14px;
-  --app-radius-xl: 18px;
+  --app-radius-sm: 8px;
+  --app-radius: 12px;
+  --app-radius-lg: 16px;
+  --app-radius-xl: 22px;
   --app-radius-pill: 999px;
 
-  --app-shadow-card: 0 2px 8px rgba(28, 36, 33, 0.05), 0 1px 2px rgba(28, 36, 33, 0.03);
-  --app-shadow-card-hover: 0 10px 24px rgba(15, 107, 92, 0.12), 0 2px 6px rgba(28, 36, 33, 0.04);
-  --app-shadow-floating: 0 14px 32px -6px rgba(15, 107, 92, 0.16);
+  --app-shadow-card:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 4px 14px rgba(15, 23, 42, 0.04);
+  --app-shadow-card-hover:
+    0 14px 30px -8px rgba(13, 110, 110, 0.16),
+    0 4px 10px rgba(15, 23, 42, 0.05);
+  --app-shadow-floating:
+    0 20px 44px -12px rgba(15, 23, 42, 0.22),
+    0 6px 16px -4px rgba(79, 70, 229, 0.14);
 
   --app-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --app-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* Chế độ tối: chỉ đổi giá trị biến màu */
+/* Chế độ tối: chiều sâu obsidian + điểm sáng teal/indigo */
 html.ion-palette-dark {
   color-scheme: dark;
 
-  --ion-color-primary: #4cc2ab;
-  --ion-color-primary-rgb: 76, 194, 171;
-  --ion-color-primary-contrast: #06211c;
-  --ion-color-primary-contrast-rgb: 6, 33, 28;
-  --ion-color-primary-shade: #43ab96;
-  --ion-color-primary-tint: #5ec8b3;
-  --app-primary-50: #163a33;
-  --app-primary-100: #1f4d44;
+  --ion-color-primary: #38d9c0;
+  --ion-color-primary-rgb: 56, 217, 192;
+  --ion-color-primary-contrast: #062121;
+  --ion-color-primary-contrast-rgb: 6, 33, 33;
+  --ion-color-primary-shade: #2cbca6;
+  --ion-color-primary-tint: #58e1cc;
+  --app-primary-50: rgba(56, 217, 192, 0.12);
+  --app-primary-100: rgba(56, 217, 192, 0.22);
 
-  --ion-background-color: #111715;
-  --ion-background-color-rgb: 17, 23, 21;
-  --ion-toolbar-background: #19211e;
-  --ion-card-background: #19211e;
-  --ion-item-background: #19211e;
-  --ion-text-color: #e6ece9;
-  --ion-text-color-rgb: 230, 236, 233;
+  --app-indigo: #818cf8;
+  --app-indigo-rgb: 129, 140, 248;
+  --app-indigo-bg: rgba(99, 102, 241, 0.16);
+  --app-coral: #ff8a70;
+  --app-coral-bg: rgba(255, 107, 74, 0.15);
+  --app-amber: #fbbf24;
+  --app-amber-bg: rgba(245, 165, 36, 0.14);
 
-  --app-surface: #19211e;
-  --app-surface-muted: #232d29;
-  --app-line: #2e3a35;
-  --app-line-strong: #42514b;
-  --app-text-secondary: #c5d0cb;
-  --app-text-muted: #98a6a0;
+  --app-aurora-base: linear-gradient(128deg, #052624 0%, #0b3f3c 46%, #1f193b 100%);
+  --app-aurora-orb-1: rgba(56, 217, 192, 0.28);
+  --app-aurora-orb-2: rgba(255, 217, 125, 0.24);
+  --app-aurora-orb-3: rgba(251, 113, 133, 0.26);
+  --app-noel-gold: #ffd97d;
+  --app-noel-cranberry: #fb7185;
+  --app-noel-pine: #34d399;
 
-  --app-success: #6ee7a0;
-  --app-success-bg: #12361f;
-  --app-success-border: rgba(110, 231, 160, 0.28);
-  --app-warning: #fbbf5c;
-  --app-warning-bg: #3d2c0c;
-  --app-warning-border: rgba(251, 191, 92, 0.28);
-  --app-danger: #fca5a5;
-  --app-danger-bg: #431b1b;
-  --app-danger-border: rgba(252, 165, 165, 0.28);
-  --app-info: #93bbfd;
-  --app-info-bg: #172b4d;
-  --app-info-border: rgba(147, 187, 253, 0.28);
-  --app-cv-side: #252a27;
-  --app-cv-accent: #c2b3a5;
+  --ion-background-color: #0b1114;
+  --ion-background-color-rgb: 11, 17, 20;
+  --ion-toolbar-background: rgba(19, 27, 32, 0.8);
+  --ion-card-background: #131b20;
+  --ion-item-background: #131b20;
+  --ion-text-color: #f1f5f9;
+  --ion-text-color-rgb: 241, 245, 249;
 
-  --app-shadow-card: 0 2px 10px rgba(0, 0, 0, 0.35);
-  --app-shadow-card-hover: 0 10px 26px rgba(0, 0, 0, 0.48);
-  --app-shadow-floating: 0 16px 34px -6px rgba(0, 0, 0, 0.58);
+  --app-surface: #131b20;
+  --app-surface-translucent: rgba(19, 27, 32, 0.78);
+  --app-surface-muted: #1b262d;
+  --app-line: #222f38;
+  --app-line-strong: #32434f;
+  --app-text-secondary: #cbd5e1;
+  --app-text-muted: #8fa0b2;
+
+  --app-success: #4ade80;
+  --app-success-bg: rgba(34, 197, 94, 0.14);
+  --app-success-border: rgba(74, 222, 128, 0.28);
+  --app-warning: #fbbf24;
+  --app-warning-bg: rgba(245, 158, 11, 0.14);
+  --app-warning-border: rgba(251, 191, 36, 0.28);
+  --app-danger: #f87171;
+  --app-danger-bg: rgba(239, 68, 68, 0.15);
+  --app-danger-border: rgba(248, 113, 113, 0.28);
+  --app-info: #60a5fa;
+  --app-info-bg: rgba(59, 130, 246, 0.16);
+  --app-info-border: rgba(96, 165, 250, 0.28);
+  --app-cv-side: #1d262c;
+  --app-cv-accent: #38d9c0;
+
+  --app-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.36);
+  --app-shadow-card-hover:
+    0 14px 32px -8px rgba(0, 0, 0, 0.56),
+    0 0 0 1px rgba(56, 217, 192, 0.18);
+  --app-shadow-floating: 0 22px 48px -10px rgba(0, 0, 0, 0.65);
 }
 
 /* Chuyển màu mượt khi gạt chế độ sáng/tối */
@@ -128,38 +170,38 @@ html.theme-animating ion-card,
 html.theme-animating .app-card,
 html.theme-animating .auth-card {
   transition:
-    background-color 0.26s var(--app-ease),
-    color 0.26s var(--app-ease),
-    border-color 0.26s var(--app-ease);
+    background-color 0.28s var(--app-ease),
+    color 0.28s var(--app-ease),
+    border-color 0.28s var(--app-ease);
 }
 
-/* Keyframes chuyển động chung */
+/* Keyframes chuyển động tinh tế, mượt GPU */
 @keyframes appPageEnter {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translate3d(0, 12px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 @keyframes appSlideDown {
   from {
     opacity: 0;
-    transform: translateY(-8px) scaleY(0.98);
+    transform: translate3d(0, -10px, 0) scaleY(0.97);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scaleY(1);
+    transform: translate3d(0, 0, 0) scaleY(1);
   }
 }
 
 @keyframes appPopIn {
   from {
     opacity: 0;
-    transform: scale(0.94);
+    transform: scale(0.92);
   }
   to {
     opacity: 1;
@@ -167,13 +209,59 @@ html.theme-animating .auth-card {
   }
 }
 
-@keyframes appBadgePulse {
+@keyframes appAuroraDrift {
   0%,
   100% {
-    transform: scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(28px, -18px, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-22px, 14px, 0) scale(0.94);
+  }
+}
+
+@keyframes appAuroraDriftAlt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: scale(1.08);
+    transform: translate3d(-32px, -20px, 0) scale(1.12);
+  }
+}
+
+@keyframes appShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes appTwinkle {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes appSnowFall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--snow-sway, 18px), 52vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(0, 108vh, 0) rotate(360deg);
   }
 }
 
@@ -190,20 +278,86 @@ h2,
 h3,
 h4 {
   color: var(--ion-text-color);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 main h1 {
   margin: 0 0 16px;
   font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.3;
+  font-weight: 800;
+  line-height: 1.25;
 }
 
 main h2 {
   font-size: 1.125rem;
-  font-weight: 600;
-  line-height: 1.4;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Nền trang có ánh gradient Noel dịu mắt (thông teal × vàng ấm × cranberry nhạt) */
+ion-content::part(background) {
+  background:
+    radial-gradient(ellipse 60% 38% at 92% 0%, rgba(217, 72, 95, 0.055), transparent 65%),
+    radial-gradient(ellipse 48% 34% at 48% 0%, rgba(246, 196, 83, 0.05), transparent 65%),
+    radial-gradient(ellipse 55% 38% at 6% 4%, rgba(var(--ion-color-primary-rgb), 0.07), transparent 60%),
+    var(--ion-background-color);
+}
+
+/* Aurora Hero container dùng chung cho Trang chủ, Việc làm & Auth */
+.aurora-surface {
+  position: relative;
+  overflow: hidden;
+  background: var(--app-aurora-base);
+  color: #ffffff;
+}
+
+.aurora-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 80% 80% at 75% 40%, #000 15%, transparent 78%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(48px);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+.aurora-orb--mint {
+  width: 280px;
+  height: 280px;
+  top: -110px;
+  right: 12%;
+  background: var(--app-aurora-orb-1);
+  animation: appAuroraDrift 15s ease-in-out infinite;
+}
+
+.aurora-orb--indigo {
+  width: 300px;
+  height: 300px;
+  bottom: -140px;
+  right: -60px;
+  background: var(--app-aurora-orb-2);
+  animation: appAuroraDriftAlt 18s ease-in-out infinite;
+}
+
+.aurora-orb--coral {
+  width: 200px;
+  height: 200px;
+  bottom: -90px;
+  left: -40px;
+  background: var(--app-aurora-orb-3);
+  animation: appAuroraDrift 20s ease-in-out infinite reverse;
 }
 
 /* Chuẩn hoá nút & input Ionic */
@@ -212,11 +366,11 @@ ion-button {
   font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
-  transition: transform 0.14s var(--app-ease), opacity 0.14s ease;
+  transition: transform 0.16s var(--app-ease-spring), opacity 0.14s ease;
 }
 
 ion-button:active:not([disabled]) {
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 ion-input,
@@ -235,7 +389,7 @@ ion-segment {
 }
 
 ion-segment-button {
-  --border-radius: 8px;
+  --border-radius: 9px;
   --indicator-color: var(--app-surface);
   --indicator-box-shadow: var(--app-shadow-card);
   --color: var(--app-text-muted);
@@ -253,7 +407,10 @@ ion-segment-button {
   border-radius: var(--app-radius-lg);
   box-shadow: var(--app-shadow-card);
   padding: 20px;
-  transition: border-color 0.2s var(--app-ease), box-shadow 0.2s var(--app-ease);
+  transition:
+    border-color 0.22s var(--app-ease),
+    box-shadow 0.22s var(--app-ease),
+    transform 0.22s var(--app-ease);
 }
 
 .app-back-link {
@@ -262,17 +419,17 @@ ion-segment-button {
   gap: 6px;
   margin-bottom: 16px;
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ion-color-primary);
   text-decoration: none;
-  padding: 6px 10px 6px 0;
+  padding: 6px 12px 6px 4px;
   border-radius: var(--app-radius-sm);
-  transition: transform 0.18s var(--app-ease), opacity 0.15s ease;
+  transition: transform 0.2s var(--app-ease-spring), background-color 0.16s var(--app-ease);
 }
 
 .app-back-link:hover {
   transform: translateX(-3px);
-  opacity: 0.85;
+  background: var(--app-primary-50);
 }
 
 .app-badge {
@@ -290,6 +447,11 @@ ion-segment-button {
 .app-badge--primary {
   background: var(--app-primary-50);
   color: var(--ion-color-primary);
+}
+
+.app-badge--indigo {
+  background: var(--app-indigo-bg);
+  color: var(--app-indigo);
 }
 
 .app-badge--success {
@@ -328,7 +490,7 @@ ion-segment-button {
   font-weight: 500;
 }
 
-/* Form controls gốc được đồng bộ style (dùng ở Xác thực / Admin / Đăng ký) */
+/* Form controls gốc đồng bộ style */
 .app-input,
 .app-select {
   width: 100%;
@@ -346,7 +508,7 @@ ion-segment-button {
 .app-input:focus,
 .app-select:focus {
   border-color: var(--ion-color-primary);
-  box-shadow: 0 0 0 3px rgba(var(--ion-color-primary-rgb), 0.16);
+  box-shadow: 0 0 0 3px rgba(var(--ion-color-primary-rgb), 0.18);
 }
 
 .app-input::placeholder {
@@ -392,41 +554,41 @@ ion-segment-button {
   }
 }
 
-/* Stagger entrance cho danh sách card */
+/* Stagger entrance cho danh sách */
 .app-jobs-grid > *,
 .app-list > *,
 .applicant-list > * {
-  animation: appPageEnter 0.38s var(--app-ease) both;
+  animation: appPageEnter 0.4s var(--app-ease) both;
 }
 
 .app-jobs-grid > *:nth-child(2),
 .app-list > *:nth-child(2),
 .applicant-list > *:nth-child(2) {
-  animation-delay: 45ms;
+  animation-delay: 50ms;
 }
 
 .app-jobs-grid > *:nth-child(3),
 .app-list > *:nth-child(3),
 .applicant-list > *:nth-child(3) {
-  animation-delay: 90ms;
+  animation-delay: 100ms;
 }
 
 .app-jobs-grid > *:nth-child(4),
 .app-list > *:nth-child(4),
 .applicant-list > *:nth-child(4) {
-  animation-delay: 135ms;
+  animation-delay: 150ms;
 }
 
 .app-jobs-grid > *:nth-child(5),
 .app-list > *:nth-child(5),
 .applicant-list > *:nth-child(5) {
-  animation-delay: 180ms;
+  animation-delay: 200ms;
 }
 
 .app-jobs-grid > *:nth-child(n + 6),
 .app-list > *:nth-child(n + 6),
 .applicant-list > *:nth-child(n + 6) {
-  animation-delay: 220ms;
+  animation-delay: 240ms;
 }
 
 .app-status-banner {
@@ -468,15 +630,14 @@ ion-segment-button {
   border: 1px solid var(--app-info-border);
 }
 
-/* Nút nguy hiểm trong hộp xác nhận (confirm-dialog.service.ts) */
+/* Nút nguy hiểm trong hộp xác nhận */
 .alert-button-danger {
   color: var(--ion-color-danger) !important;
   font-weight: 600;
 }
 
-/* Làm gọn hộp thoại xác nhận (Ionic alert) */
 ion-alert {
-  --border-radius: 16px;
+  --border-radius: 18px;
   --backdrop-opacity: 0.45;
 }
 

@@ -20,10 +20,18 @@ ion-searchbar {
   flex: 1;
   padding: 0;
   --background: var(--app-surface);
-  --border-radius: var(--app-radius);
+  --border-radius: var(--app-radius-lg);
   --box-shadow: var(--app-shadow-card);
   --placeholder-color: var(--app-text-muted);
-  --icon-color: var(--app-text-muted);
+  --icon-color: var(--ion-color-primary);
+  border: 1px solid var(--app-line);
+  border-radius: var(--app-radius-lg);
+  transition: border-color 0.2s var(--app-ease), box-shadow 0.2s var(--app-ease);
+}
+
+ion-searchbar:focus-within {
+  border-color: var(--ion-color-primary);
+  box-shadow: 0 0 0 3.5px rgba(var(--ion-color-primary-rgb), 0.16);
 }
 
 .search-actions {
@@ -55,12 +63,15 @@ ion-searchbar {
 
 .type-chip:hover {
   border-color: var(--ion-color-primary);
+  color: var(--ion-color-primary);
+  transform: translateY(-1px);
 }
 
 .type-chip.active {
-  background: var(--ion-color-primary);
-  border-color: var(--ion-color-primary);
+  background: linear-gradient(125deg, var(--ion-color-primary) 0%, var(--app-indigo) 100%);
+  border-color: transparent;
   color: #ffffff;
+  box-shadow: 0 6px 16px -4px rgba(var(--app-indigo-rgb), 0.42);
   transform: translateY(-1px);
 }
 

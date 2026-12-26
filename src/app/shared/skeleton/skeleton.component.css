@@ -2,6 +2,25 @@
   display: block;
 }
 
+ion-skeleton-text {
+  --background: transparent;
+  --background-rgb: 0, 0, 0;
+  background: linear-gradient(
+    90deg,
+    var(--app-surface-muted) 20%,
+    var(--app-line) 50%,
+    var(--app-surface-muted) 80%
+  );
+  background-size: 220% 100%;
+  animation: appShimmer 1.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ion-skeleton-text {
+    animation: none;
+  }
+}
+
 .card {
   background: var(--app-surface);
   border: 1px solid var(--app-line);

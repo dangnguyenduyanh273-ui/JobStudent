@@ -12,6 +12,13 @@ import { Component, input } from '@angular/core';
       aria-hidden="true"
     >
       <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="jsLogoGrad" x1="4" y1="2" x2="60" y2="62" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0d6e6e" />
+            <stop offset="55%" stop-color="#14867e" />
+            <stop offset="100%" stop-color="#4f46e5" />
+          </linearGradient>
+        </defs>
         <rect class="bg" x="2" y="2" width="60" height="60" rx="16" />
         <rect class="rim" x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke-width="1.5" />
         <rect class="case" x="14" y="29" width="36" height="22" rx="5.5" />
@@ -37,12 +44,12 @@ import { Component, input } from '@angular/core';
     .logo-mark {
       display: inline-flex;
       border-radius: 26%;
-      box-shadow: 0 4px 12px rgba(15, 107, 92, 0.24);
+      box-shadow: 0 4px 14px rgba(13, 110, 110, 0.28);
       transition: transform 0.28s var(--app-ease-spring), box-shadow 0.25s var(--app-ease);
     }
     .logo-mark:hover {
       transform: translateY(-1px) rotate(-3deg) scale(1.05);
-      box-shadow: 0 8px 18px rgba(15, 107, 92, 0.32);
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.34);
     }
     svg {
       width: 100%;
@@ -50,37 +57,37 @@ import { Component, input } from '@angular/core';
       display: block;
     }
     .bg {
-      fill: var(--ion-color-primary);
+      fill: url(#jsLogoGrad);
     }
     .rim {
-      stroke: rgba(255, 255, 255, 0.2);
+      stroke: rgba(255, 255, 255, 0.22);
     }
     .case,
     .cap {
       fill: #ffffff;
     }
     .seam {
-      stroke: rgba(15, 107, 92, 0.18);
+      stroke: rgba(13, 110, 110, 0.18);
     }
     .clasp {
-      fill: var(--ion-color-primary);
+      fill: #0d6e6e;
     }
     .handle {
       stroke: #ffffff;
       opacity: 0.92;
     }
     .logo-mark.is-inverted {
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.26);
     }
     .logo-mark.is-inverted .bg {
       fill: #ffffff;
     }
     .logo-mark.is-inverted .rim {
-      stroke: rgba(15, 107, 92, 0.12);
+      stroke: rgba(79, 70, 229, 0.14);
     }
     .logo-mark.is-inverted .case,
     .logo-mark.is-inverted .cap {
-      fill: #0f6b5c;
+      fill: #0d6e6e;
     }
     .logo-mark.is-inverted .seam {
       stroke: rgba(255, 255, 255, 0.35);
@@ -89,7 +96,7 @@ import { Component, input } from '@angular/core';
       fill: #ffffff;
     }
     .logo-mark.is-inverted .handle {
-      stroke: #0f6b5c;
+      stroke: #0d6e6e;
     }
     @media (prefers-reduced-motion: reduce) {
       .logo-mark {

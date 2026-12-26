@@ -395,5 +395,8 @@
   "lookupAuto": "Auto look up",
   "lookupFailed": "Could not look up this tax code",
   "jobsHeroTitle": "Part-time jobs that fit around your class schedule",
-  "forDalatStudents": "Made for Da Lat students"
+  "forDalatStudents": "Made for Da Lat students",
+  "statOpenJobs": "Open listings",
+  "statMatchedJobs": "Schedule match",
+  "statVerifiedJobs": "Verified"
 }

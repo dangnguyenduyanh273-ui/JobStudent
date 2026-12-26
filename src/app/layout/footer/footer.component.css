@@ -4,8 +4,13 @@
   }
 }
 
+:host {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
 ion-toolbar {
-  --background: var(--app-surface);
+  --background: var(--app-surface-translucent);
   --border-width: 1px 0 0;
   --border-color: var(--app-line);
   --padding-start: 4px;
@@ -39,7 +44,28 @@ a:active {
 
 a.active {
   color: var(--ion-color-primary);
-  font-weight: 600;
+  font-weight: 700;
+}
+
+a.active::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  width: 48px;
+  height: 28px;
+  border-radius: var(--app-radius-pill);
+  background: linear-gradient(
+    90deg,
+    rgba(var(--ion-color-primary-rgb), 0.14),
+    rgba(var(--app-indigo-rgb), 0.1)
+  );
+  z-index: 0;
+}
+
+a ion-icon,
+a span {
+  position: relative;
+  z-index: 1;
 }
 
 a.active ion-icon {

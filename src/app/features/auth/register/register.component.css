@@ -11,6 +11,8 @@ ion-content {
 }
 
 .auth-card {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   max-width: 540px;
   background: var(--app-surface);
@@ -19,6 +21,14 @@ ion-content {
   box-shadow: var(--app-shadow-floating);
   padding: 28px 24px;
   animation: appPageEnter 0.42s var(--app-ease) both;
+}
+
+.auth-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--ion-color-primary), var(--app-indigo), var(--app-coral));
 }
 
 .auth-head {
@@ -35,23 +45,14 @@ ion-content {
   gap: 10px;
 }
 
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: var(--ion-color-primary);
-  color: var(--ion-color-primary-contrast);
-  font-size: 0.8125rem;
-  font-weight: 700;
-}
-
 .brand-name {
   font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--ion-color-primary);
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  background: linear-gradient(120deg, var(--ion-color-primary) 0%, var(--app-indigo) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.025em;
 }
 
 h1 {
@@ -88,8 +89,12 @@ ion-segment {
 }
 
 .company-box {
-  background: var(--app-primary-50);
-  border: 1px solid var(--app-primary-100);
+  background: linear-gradient(
+    145deg,
+    rgba(var(--ion-color-primary-rgb), 0.06) 0%,
+    rgba(var(--app-indigo-rgb), 0.05) 100%
+  );
+  border: 1px solid rgba(var(--ion-color-primary-rgb), 0.22);
   border-radius: var(--app-radius-lg);
   padding: 16px 14px 6px;
   margin-bottom: 16px;
