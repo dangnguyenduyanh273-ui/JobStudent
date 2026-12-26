@@ -23,6 +23,8 @@ Mẫu copy-paste:
 ## [Unreleased]
 
 ### Added
+- Chủ đề trang trí Noel phong cách tối giản Đà Lạt: hiệu ứng tuyết rơi dịu mắt toàn ứng dụng (`app-festive-snow`), dây đèn micro-bulb lấp lánh (`app-festive-lights`), hình học đồi thông & sao Bắc Đẩu trên hero/auth và đường viền chuyển sắc Noel dưới header (hỗ trợ `prefers-reduced-motion`).
+- Thẻ thống kê nhanh dạng kính mờ (việc đang mở, khớp lịch rảnh, NTD xác thực) trên hero banner Trang chủ (`statOpenJobs`, `statMatchedJobs`, `statVerifiedJobs`).
 - Logo SVG thương hiệu JobStudent (mũ cử nhân kết hợp cặp công sở) cho sidebar, đăng nhập, đăng ký, trang xác nhận email và favicon.
 - Hiệu ứng chuyển trang mượt khi đổi route, chuyển màu mượt khi gạt sáng/tối, stagger entrance cho danh sách việc làm/đơn ứng tuyển và micro-interaction trên card/nút/menu (tôn trọng `prefers-reduced-motion`).
 - Xác nhận sinh viên bằng email trường, xác nhận doanh nghiệp, trang admin, gửi kèm thẻ SV/CCCD (#11) — @datkocao
@@ -35,6 +37,7 @@ Mẫu copy-paste:
 - Tìm kiếm, lọc việc làm và nhập CV; đánh số đỏ đơn mới trên menu; đóng tin tuyển dụng.
 
 ### Changed
+- Làm mới toàn diện giao diện v2 theo phong cách **Pine Teal × Electric Indigo × Sunset Coral**: thay các hình vẽ trang trí theo mùa trên hero Trang chủ & Việc làm bằng nền Aurora mesh chuyển động mượt, bổ sung nền gradient nhẹ toàn trang, thanh header/footer dạng kính mờ (`backdrop-filter`), sidebar có thanh nhấn gradient và avatar chuyển sắc, thẻ việc làm phân màu theo nhóm ngành kèm hiệu ứng ánh sáng lướt (light-sheen) và viền xanh khi khớp lịch rảnh, chip lọc ngành chuyển sắc, cùng skeleton shimmer wave mượt hơn (giữ nguyên `prefers-reduced-motion`).
 - Nâng cấp giao diện các màn hình mới từ PR #11 (Xác thực sinh viên, Xác thực doanh nghiệp, Trang quản trị Admin, Xác nhận email, chọn loại nhà tuyển dụng khi đăng ký).
 - Làm mới toàn bộ giao diện theo thiết kế Figma `JobStudent — UI Design` (font Be Vietnam Pro, hệ thống token màu/bo góc/bóng đổ, card & badge trạng thái, layout responsive cho Desktop & Mobile).
 - Lọc lương theo khoảng từ – đến (tính theo giờ hoặc tháng theo hình thức) — @datkocao

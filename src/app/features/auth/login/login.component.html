@@ -1,6 +1,19 @@
 <ion-content>
   <div class="auth-shell">
-    <aside class="auth-brand" aria-hidden="true">
+    <aside class="auth-brand aurora-surface" aria-hidden="true">
+      <app-festive-lights />
+      <span class="aurora-orb aurora-orb--mint"></span>
+      <span class="aurora-orb aurora-orb--indigo"></span>
+      <span class="aurora-orb aurora-orb--coral"></span>
+      <svg class="auth-noel-art" viewBox="0 0 320 200" fill="none">
+        <path d="M180 200L220 96L260 200H180Z" fill="rgba(255,255,255,0.06)" />
+        <path d="M235 200L275 68L315 200H235Z" fill="rgba(255,255,255,0.09)" />
+        <path
+          d="M275 26L277.6 38.4L290 41L277.6 43.6L275 56L272.4 43.6L260 41L272.4 38.4L275 26Z"
+          fill="#ffd97d"
+          fill-opacity="0.82"
+        />
+      </svg>
       <div class="brand-row">
         <app-brand-logo [size]="44" [inverted]="true" />
         <span class="brand-name">{{ 'appName' | translate }}</span>

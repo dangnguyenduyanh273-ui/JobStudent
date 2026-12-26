@@ -14,6 +14,7 @@ import { AuthService } from '../../../core/auth/auth.service';
 import { ToastService } from '../../../shared/toast/toast.service';
 import { LangToggle } from '../../../shared/lang-toggle/lang-toggle.component';
 import { BrandLogo } from '../../../shared/brand-logo/brand-logo.component';
+import { FestiveLights } from '../../../shared/festive/festive-lights.component';
 
 @Component({
   selector: 'app-login',
@@ -21,6 +22,7 @@ import { BrandLogo } from '../../../shared/brand-logo/brand-logo.component';
     ThemeToggle,
     LangToggle,
     BrandLogo,
+    FestiveLights,
     TranslatePipe,
     ReactiveFormsModule,
     RouterLink,

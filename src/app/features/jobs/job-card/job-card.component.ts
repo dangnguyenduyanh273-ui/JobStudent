@@ -26,6 +26,21 @@ export class JobCard {
     const parts = source.split(/\s+/).filter(Boolean);
     return (parts.length > 1 ? parts[0][0] + parts[1][0] : source.slice(0, 2)).toUpperCase();
   });
+  /** Nhóm màu theo loại công việc để thẻ dễ quét thị giác hơn. */
+  protected readonly categoryClass = computed(() => {
+    switch (this.job().type) {
+      case 'Phục vụ':
+        return 'cat-serve';
+      case 'Bán hàng':
+        return 'cat-sales';
+      case 'Gia sư':
+        return 'cat-tutor';
+      case 'Giao hàng':
+        return 'cat-delivery';
+      default:
+        return 'cat-other';
+    }
+  });
   /** Khóa dịch của tình trạng tin, rỗng nếu tin vẫn đang tuyển. */
   protected readonly note = computed(() => {
     const job = this.job();

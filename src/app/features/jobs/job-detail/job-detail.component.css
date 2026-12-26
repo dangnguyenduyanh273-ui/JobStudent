@@ -56,6 +56,16 @@
   border-radius: var(--app-radius);
   background: var(--ion-background-color);
   border: 1px solid var(--app-line);
+  transition: border-color 0.2s var(--app-ease), transform 0.2s var(--app-ease);
+}
+
+.meta-box:first-child {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--ion-color-primary-rgb), 0.1) 0%,
+    rgba(var(--app-indigo-rgb), 0.08) 100%
+  );
+  border-color: rgba(var(--ion-color-primary-rgb), 0.28);
 }
 
 dt {
@@ -93,9 +103,19 @@ h2 {
 }
 
 .action-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.action-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ion-color-primary), var(--app-indigo), var(--app-coral));
 }
 
 .checking-text {

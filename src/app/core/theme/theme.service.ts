@@ -1,8 +1,8 @@
 import { DOCUMENT, inject, Injectable, signal } from '@angular/core';
 
 const KEY = 'theme';
-const LIGHT_COLOR = '#0f6b5c';
-const DARK_COLOR = '#111715';
+const LIGHT_COLOR = '#0d6e6e';
+const DARK_COLOR = '#0b1114';
 
 /** Chế độ sáng/tối. Lớp trên <html> được đặt sẵn bởi script trong index.html. */
 @Injectable({ providedIn: 'root' })

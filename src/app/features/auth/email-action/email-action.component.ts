@@ -5,6 +5,7 @@ import { IonButton, IonContent, IonInput, IonInputPasswordToggle, IonSpinner } f
 import { TranslatePipe } from '@ngx-translate/core';
 import { firebaseErrorMessage } from '../../../core/firebase-error';
 import { BrandLogo } from '../../../shared/brand-logo/brand-logo.component';
+import { FestiveLights } from '../../../shared/festive/festive-lights.component';
 import { LangToggle } from '../../../shared/lang-toggle/lang-toggle.component';
 import { ThemeToggle } from '../../../shared/theme-toggle/theme-toggle.component';
 import { ToastService } from '../../../shared/toast/toast.service';
@@ -14,12 +15,16 @@ type State = 'loading' | 'emailChanged' | 'emailVerified' | 'resetForm' | 'reset
 /** Trang mở từ link trong email Firebase (xác nhận, đổi email, đặt lại mật khẩu). */
 @Component({
   selector: 'app-email-action',
-  imports: [TranslatePipe, ThemeToggle, LangToggle, BrandLogo, IonContent, IonButton, IonInput, IonInputPasswordToggle, IonSpinner],
+  imports: [TranslatePipe, ThemeToggle, LangToggle, BrandLogo, FestiveLights, IonContent, IonButton, IonInput, IonInputPasswordToggle, IonSpinner],
   host: { class: 'ion-page' },
   template: `
     <ion-content>
       <div class="auth-shell">
-        <aside class="auth-brand" aria-hidden="true">
+        <aside class="auth-brand aurora-surface" aria-hidden="true">
+          <app-festive-lights />
+          <span class="aurora-orb aurora-orb--mint"></span>
+          <span class="aurora-orb aurora-orb--indigo"></span>
+          <span class="aurora-orb aurora-orb--coral"></span>
           <div class="brand-row">
             <app-brand-logo [size]="44" [inverted]="true" />
             <span class="brand-name">{{ 'appName' | translate }}</span>

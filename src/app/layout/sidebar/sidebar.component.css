@@ -19,26 +19,15 @@ ion-toolbar {
   padding-inline: 18px;
 }
 
-.brand-mark {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: var(--ion-color-primary);
-  color: var(--ion-color-primary-contrast);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
 .brand {
   padding: 0;
   font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--ion-color-primary);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  background: linear-gradient(120deg, var(--ion-color-primary) 0%, var(--app-indigo) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 ion-content {
@@ -78,9 +67,15 @@ ion-item:hover ion-icon {
 }
 
 ion-item.selected {
+  position: relative;
   --color: var(--ion-color-primary);
-  --background: var(--app-primary-50);
-  font-weight: 600;
+  --background: linear-gradient(
+    90deg,
+    rgba(var(--ion-color-primary-rgb), 0.14) 0%,
+    rgba(var(--app-indigo-rgb), 0.06) 100%
+  );
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--ion-color-primary);
 }
 
 ion-item.selected ion-icon {
@@ -124,10 +119,11 @@ ion-badge {
   width: 34px;
   height: 34px;
   border-radius: var(--app-radius-pill);
-  background: var(--app-primary-100);
-  color: var(--ion-color-primary);
+  background: linear-gradient(135deg, var(--ion-color-primary) 0%, var(--app-indigo) 100%);
+  color: #ffffff;
   font-size: 0.875rem;
   font-weight: 700;
+  box-shadow: 0 4px 10px -2px rgba(var(--ion-color-primary-rgb), 0.36);
 }
 
 .user-meta {
